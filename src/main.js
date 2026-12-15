@@ -1,24 +1,23 @@
-import { getAPIKey, getSettingsFile, saveAPIKey } from "./utils/file.utlis.js";
-import { CONFIG_DIR } from "./utils/constent.js";
-import fs from "fs/promises";
-import path from "path";
-import rl from "./utils/readline.js";
+import { checkAPIKey, getAPIKey, getSettingsFile, saveAPIKey } from "./utils/file.utlis.js";
 
+/**
+ * Default entry point: makes sure a valid API key exists, then prints it.
+ * @returns {Promise<void>}
+ */
 async function main() {
     const settings = await getSettingsFile();
-    // console.log("Settings:", settings);
     if (!settings.apiKey || settings.apiKey.trim() === "") {
-        let apiKey = "";
-        while (apiKey.trim() === "") {
-            apiKey = await rl.question("Please enter your API key: ");
-        }
-        await saveAPIKey(apiKey.trim());
+        await saveAPIKey();
     }
-    rl.close();
 
+    const validity = await checkAPIKey();
+    if (validity !== true) {
+        console.error(validity.error);
+        return;
+    }
 
     const apiKey = await getAPIKey();
-    console.log(apiKey)
+    console.log(apiKey);
 }
 
 export default main;
