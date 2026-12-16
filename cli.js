@@ -2,6 +2,7 @@
 
 import { Command } from "commander";
 import { checkAPIKey, getAPIKey, saveAPIKey } from "./src/utils/file.utlis.js";
+import main from "./src/main.js";
 
 const program = new Command();
 
@@ -39,6 +40,7 @@ program
     });
 
 // To run main() when no command is given, import it from ./src/main.js and use: program.action(main)
+program.action(main)
 
 program.parseAsync().catch((err) => {
     console.error(err.message);

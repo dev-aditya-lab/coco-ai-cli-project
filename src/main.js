@@ -1,5 +1,5 @@
 import { checkAPIKey, getAPIKey, getSettingsFile, saveAPIKey } from "./utils/file.utlis.js";
-
+import initGraph from "./graph/graph.js";
 /**
  * Default entry point: makes sure a valid API key exists, then prints it.
  * @returns {Promise<void>}
@@ -16,8 +16,7 @@ async function main() {
         return;
     }
 
-    const apiKey = await getAPIKey();
-    console.log(apiKey);
+    await initGraph()
 }
 
 export default main;

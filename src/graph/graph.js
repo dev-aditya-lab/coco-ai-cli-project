@@ -1,0 +1,30 @@
+import { START, END, StateGraph } from "@langchain/langgraph";
+import { HumanMessage,SystemMessage } from "langchain";
+import * as z from "zod"
+import { LLMNODE } from "./node.js";
+import { ask } from "../utils/readline.js";
+
+
+const stateFormate = z.object({
+    messages: z.array(z.any())
+})
+
+const graph = new StateGraph(stateFormate)
+    .addNode("LLMNODE", LLMNODE)
+    .addEdge(START, "LLMNODE")
+    .addEdge("LLMNODE", END)
+    .compile()
+
+export default async function initGraph() {
+    let messages = [
+        new SystemMessage("you always reponse under 50 words. for now are made by aditya gupta for assist him. ")
+    ]
+    while (true) {
+        const usreInput = await ask("[User]: ")
+        messages.push(new HumanMessage(usreInput))
+        const response = await graph.invoke({
+            messages
+        })
+        messages = response.messages
+    }
+}
