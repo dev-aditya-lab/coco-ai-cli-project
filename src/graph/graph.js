@@ -1,5 +1,5 @@
 import { START, END, StateGraph } from "@langchain/langgraph";
-import { HumanMessage,SystemMessage } from "langchain";
+import { HumanMessage, SystemMessage } from "langchain";
 import * as z from "zod"
 import { LLMNODE } from "./node.js";
 import { ask } from "../utils/readline.js";
@@ -21,9 +21,14 @@ export default async function initGraph() {
     ]
     while (true) {
         const usreInput = await ask("[User]: ")
+        if (usreInput.toLowerCase() === "/bye") {
+            break;
+        }
         messages.push(new HumanMessage(usreInput))
-        const response = await graph.invoke({
-            messages
+        const response = await graph.invoke({ messages }, {
+            context: {
+                username: "Aditya"
+            }
         })
         messages = response.messages
     }

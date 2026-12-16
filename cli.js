@@ -32,7 +32,6 @@ program
 // coco validate -> check the saved key against the Groq API
 program
     .command("validate")
-    .alias("velidate") // keep the old misspelled name working
     .description("Check if the API key is valid")
     .action(async () => {
         const result = await checkAPIKey();
